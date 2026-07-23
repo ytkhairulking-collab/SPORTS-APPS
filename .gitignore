@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const TournamentApp());
+}
+
+class TournamentApp extends StatelessWidget {
+  const TournamentApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Esports Tournament',
+      theme: ThemeData.dark(), // গেমিং ডার্ক থিম
+      home: const HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('🎮 Esports League'),
+        centerTitle: true,
+        backgroundColor: Colors.redAccent,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(12.0),
+        children: [
+          // Payment Info Banner
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.blueGrey[800],
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Text(
+              '💳 পেমেন্ট করার জন্য (বিকাশ/নগদ): 01405564450 নম্বরে সেন্ড মানি করুন।',
+              style: TextStyle(color: Colors.white, fontSize: 14),
+            ),
+          ),
+          const SizedBox(height: 12),
+          // Free Fire Card
+          buildMatchCard(
+            gameName: 'Free Fire Solo Match',
+            time: '7:00 PM Today',
+            entryFee: '10 BDT',
+            prizePool: '100 BDT',
+            icon: Icons.sports_esports,
+            color: Colors.orangeAccent,
+            context: context,
+          ),
+          const SizedBox(height: 12),
+          // PUBG Card
+          buildMatchCard(
+            gameName: 'PUBG Squad Match',
+            time: '9:00 PM Today',
+            entryFee: '20 BDT',
+            prizePool: '250 BDT',
+            icon: Icons.sports_esports_outlined,
+            color: Colors.yellowAccent,
+            context: context,
+          ),
+          const SizedBox(height: 12),
+          // Ludo Card
+          buildMatchCard(
+            gameName: 'Ludo King 1v1',
+            time: '10:00 PM Today',
+            entryFee: 'Free',
+            prizePool: '50 BDT',
+            icon: Icons.casino,
+            color: Colors.greenAccent,
+            context: context,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // কাস্টম ম্যাচ কার্ড উইজেট
+  Widget buildMatchCard({
+    required String gameName,
+    required String time,
+    required String entryFee,
+    required String prizePool,
+    required IconData icon,
+    required Color color,
+    required BuildContext context,
+  }) {
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      elevation: 5,
+      color: Colors.grey[900],
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, color: color, size: 30),
+                const SizedBox(width: 10),
+                Text(
+                  gameName,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
+            const Divider(color: Colors.grey),
+            Text('⏰ Time: $time', style: const TextStyle(color: Colors.white70)),
+            Text('💰 Entry Fee: $entryFee', style: const TextStyle(color: Colors.white70)),
+            Text('🏆 Prize Pool: $prizePool', style: const TextStyle(color: Colors.white70)),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.redAccent,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+              onPressed: () {
+                // জয়েন বাটনে চাপ দিলে পেমেন্ট ও নাম্বার দেখানোর পপআপ আসবে
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Match Join Info'),
+                    content: const Text(
+                      'ম্যাচে জয়েন করতে নিচের নম্বরে এন্ট্রি ফি সেন্ড করুন:\n\n📱 বিকাশ/নগদ: 01405564450\n\nটাকা পাঠিয়ে ট্রানজেকশন আইডি (TrxID) দিয়ে কনফার্ম করুন।',
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('OK'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              child: const Center(child: Text('Join Match', style: TextStyle(color: Colors.white))),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
